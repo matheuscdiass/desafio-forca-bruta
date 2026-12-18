@@ -1,0 +1,5 @@
+root
+msfadmin
+nobody
+service
+user
