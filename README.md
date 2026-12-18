@@ -54,7 +54,7 @@ nmap -sV -p- 192.168.56.102
 
 > O scan completo levou ~407 segundos e identificou mais de 25 portas abertas no total, típicas de uma máquina propositalmente vulnerável. As demais portas (telnet, rsh, vnc, irc, distccd, etc.) foram identificadas mas não exploradas, por estarem fora do escopo dos três cenários propostos no desafio.
 
-![Scan de portas](./images/nmap-scan.png)
+![Scan de portas](./images/nmap-scan.png.png)
 
 ## Wordlists utilizadas
 
@@ -84,7 +84,7 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: msfadmin Password: msfadmin [SUC
 ACCOUNT FOUND: [ftp] Host: 192.168.56.102 User: ftp Password: msfadmin [SUCCESS]
 ```
 
-![Resultado Medusa FTP](./images/medusa-ftp.png)
+![Resultado Medusa FTP](./images/ftp-login-validado.png.png)
 
 ## Ataque 2 — Automação de tentativas no formulário web (DVWA)
 
@@ -108,7 +108,7 @@ hydra -l admin -P passwords.txt 192.168.56.102 http-get-form \
 [80][http-get-form] host: 192.168.56.102   login: admin   password: password
 ```
 
-![Resultado Hydra DVWA](./images/hydra-dvwa.png)
+![Resultado Hydra DVWA](./images/hydra-dvwa.png.png)
 
 ## Ataque 3 — Password spraying em SMB com enumeração de usuários
 
@@ -133,8 +133,8 @@ ACCOUNT FOUND: [smbnt] Host: 192.168.56.102 User: msfadmin Password: msfadmin [S
 
 > O resultado indica não apenas uma autenticação válida, mas acesso concedido ao compartilhamento administrativo (`ADMIN$`), o que representaria, em um ambiente real, acesso a arquivos sensíveis do sistema.
 
-![Resultado Medusa SMB](./images/medusa-smb.png)
-![Enumeração de usuários](./images/enum4linux-usuarios.png)
+![Resultado Medusa SMB](./images/medusa-smb.png.png)
+![Enumeração de usuários](./images/enum4linux-usuarios.png.png)
 
 ## Validação dos acessos obtidos
 
@@ -155,7 +155,7 @@ smbclient -L 192.168.56.102 -U msfadmin%msfadmin
 ```
 Lista os compartilhamentos disponíveis (`tmp`, `print$`, `IPC$`, `ADMIN$`, entre outros), confirmando o acesso com a credencial encontrada.
 
-![Validação FTP](./images/ftp-login-validado.png)
+![Validação FTP](./images/ftp-login-validado.png.png)
 
 ## Recomendações de mitigação
 
